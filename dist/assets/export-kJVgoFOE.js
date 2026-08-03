@@ -1,0 +1,3 @@
+function e(e,t){if(!t||!t.length)return;let n=Object.keys(t[0]),r=n.join(`,`)+`
+`+t.map(e=>n.map(t=>{let n=e[t]===null||e[t]===void 0?``:e[t];return n=n instanceof Date?n.toLocaleString():n.toString().replace(/"/g,`""`),n.search(/("|,|\n)/g)>=0&&(n=`"${n}"`),n}).join(`,`)).join(`
+`),i=new Blob([r],{type:`text/csv;charset=utf-8;`}),a=document.createElement(`a`);if(a.download!==void 0){let t=URL.createObjectURL(i);a.setAttribute(`href`,t),a.setAttribute(`download`,e),a.style.visibility=`hidden`,document.body.appendChild(a),a.click(),document.body.removeChild(a)}}export{e as t};
